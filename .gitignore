@@ -1,0 +1,6 @@
+*.pt
+*.pth
+*.mp4
+video/
+.claude/
+.ipynb_checkpoints/
