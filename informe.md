@@ -55,7 +55,7 @@ DQN implementado a mano en PyTorch, sin bibliotecas de RL:
 
 ## 4. Protocolo de evaluación
 
-Cada 10.000 pasos se ejecuta la **política greedy** (ε = 0) durante **10 episodios** (semillas 1000–1009, máximo 5.000 pasos cada uno) y se registra el **retorno promedio**. También se registra el promedio de los últimos 100 episodios de entrenamiento (`train(100)`). Se guarda en Google Drive el checkpoint del mejor modelo según la evaluación greedy (`*_best.pt`), además del último (`*_latest.pt`) y el final (`*_final.pt`).
+Cada 10.000 pasos se ejecuta la **política greedy** (ε = 0) durante **10 episodios** (semillas 1000–1009, máximo 5.000 pasos cada uno) y se registra el **retorno promedio**. También se registra el promedio de los últimos 100 episodios de entrenamiento (`train(100)`). Se guarda en Google Drive el checkpoint del mejor modelo según la evaluación greedy (`*_best.pt`), además del último (`*_latest.pt`) y el final (`*_final.pt`). El historial de evaluación de cada corrida se guarda como `<corrida>_hist.json`, y con él se generan las curvas y la tabla.
 
 PPO y DDPG usan la misma función de evaluación, el mismo ambiente, el mismo preprocesamiento y el mismo presupuesto de pasos.
 
@@ -72,16 +72,21 @@ Cada extensión se entrena con exactamente los mismos hiperparámetros que el DQ
 
 [PENDIENTE: insertar `curvas_retorno.png` generado en Drive por la celda de gráficos.]
 
-**DQN base (resultado real):** 300.000 pasos en ~1.114 s de entrenamiento en Colab.
-- El retorno greedy subió de **1,0** (primera evaluación) a un máximo de **25,8**.
-- `train(100)` subió de **9,2** a **22,0**.
-- Ambas curvas seguían subiendo al final del presupuesto, así que el agente no había convergido. Con más pasos probablemente mejoraría.
+**DQN base (resultados reales):** se hicieron dos corridas con la misma configuración (`DEFAULT_CFG`, semilla 0, 300.000 pasos).
+
+| Corrida | Retorno greedy | train(100) final | Tiempo |
+|---|---|---|---|
+| 1 | 1,0 en la primera evaluación → máximo 25,8 | 22,0 (desde 9,2) | ~1.114 s |
+| 2 (la que está en Drive y se grafica) | final 30,6 | 22,67 | [PENDIENTE] |
+
+- En la corrida 1, ambas curvas seguían subiendo al final del presupuesto, así que el agente no había convergido.
+- Las dos corridas no dieron el mismo resultado pese a usar la misma semilla. [PENDIENTE: confirmar la causa; probablemente el no determinismo de las operaciones en GPU]. Esto muestra que hay variación entre corridas, y conviene considerarla al comparar agentes que difieren por pocos puntos.
 
 ### Tabla comparativa
 
 | Agente | Mejor retorno greedy | Paso del mejor | Retorno greedy final | train(100) final | Tiempo |
 |---|---|---|---|---|---|
-| DQN | 25,8 | [PENDIENTE] | [PENDIENTE] | 22,0 | ~1.114 s |
+| DQN (corrida 2) | [PENDIENTE] (≥ 30,6) | [PENDIENTE] | 30,6 | 22,67 | [PENDIENTE] |
 | Double DQN | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 | Dueling DQN | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 | PPO | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
