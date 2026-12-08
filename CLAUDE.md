@@ -1,7 +1,7 @@
 # Tarea 2 - Aprendizaje por Refuerzo (entrega: 13 dic 2026)
 
 ## Contexto
-- Enunciado: Tarea_2_RL_2026.pdf. Código base: el .ipynb de esta carpeta.
+- Enunciado: "Tarea 2 RL 2026.pdf". Código base: el .ipynb de esta carpeta.
 - DQN con extensiones en ambiente tipo Frogger; comparar con PPO y DDPG.
 - El entrenamiento se ejecuta en Google Colab.
 
